@@ -1,0 +1,9 @@
+[
+    {
+        "reminder_id": "213c0709-1cf0-42cc-9463-ae87ff7b9b16",
+        "medicine_id": "d6264435-5fd6-49c6-a5f8-51f735014d7f",
+        "reminder_time": "08:15:00",
+        "frequency": "Daily",
+        "is_active": true
+    }
+]
