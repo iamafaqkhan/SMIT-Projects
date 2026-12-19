@@ -1,0 +1,52 @@
+[
+    {
+        "id": 1,
+        "doctor_id": 1,
+        "slot_id": 1,
+        "patient_name": "Ali Khan",
+        "patient_phone": "03001234567",
+        "date": "2026-12-20",
+        "time": "10:00",
+        "status": "cancelled"
+    },
+    {
+        "id": 2,
+        "doctor_id": 1,
+        "slot_id": 2,
+        "patient_name": "Usman Khan",
+        "patient_phone": "03001234567",
+        "date": "2026-12-20",
+        "time": "11:00",
+        "status": "cancelled"
+    },
+    {
+        "id": 3,
+        "doctor_id": 1,
+        "slot_id": 1,
+        "patient_name": "Ali",
+        "patient_phone": "03555555",
+        "date": "2026-12-20",
+        "time": "10:00",
+        "status": "confirmed"
+    },
+    {
+        "id": 4,
+        "doctor_id": 1,
+        "slot_id": 2,
+        "patient_name": "Talha",
+        "patient_phone": "0123456",
+        "date": "2026-12-20",
+        "time": "11:00",
+        "status": "cancelled"
+    },
+    {
+        "id": 5,
+        "doctor_id": 1,
+        "slot_id": 2,
+        "patient_name": "ali",
+        "patient_phone": "01234",
+        "date": "2026-12-20",
+        "time": "11:00",
+        "status": "confirmed"
+    }
+]

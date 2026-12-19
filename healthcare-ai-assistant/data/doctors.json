@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Dr Ahmed Khan",
+    "specialization": "Cardiology",
+    "clinic_id": 1,
+    "consultation_fee": 2000,
+    "available": true
+  },
+  {
+    "id": 2,
+    "name": "Dr Sara Ali",
+    "specialization": "Dermatology",
+    "clinic_id": 1,
+    "consultation_fee": 1500,
+    "available": true
+  }
+]

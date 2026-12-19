@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "doctor_id": 1,
+        "date": "2026-12-20",
+        "time": "10:00",
+        "booked": true
+    },
+    {
+        "id": 2,
+        "doctor_id": 1,
+        "date": "2026-12-20",
+        "time": "11:00",
+        "booked": true
+    }
+]

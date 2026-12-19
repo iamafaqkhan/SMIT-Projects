@@ -1,0 +1,1956 @@
+{
+    "test_001": [
+        {
+            "role": "user",
+            "content": "Find available appointment slots for Dr Ahmed Khan."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_1660297350133435395",
+                    "function": {
+                        "arguments": "{\"query\":\"Dr Ahmed Khan\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3sweJOxTZipkjS7MWBf78PqSqNHrh0RfXCYpLWmVKML1vp3vTXBNBjlP9DbL+kOOdt23KpeYqapwUdwK02SVpG0kmFsUCCCRF2L8TrRh0Fo6/UmFT4H4JV67ggrdH22PXDS3jFDtFZvrfW10utvZZuRgei9RK//s0vQLndiBr8UBAdBCxSxqfN4q+ttRyeHRm/GPkr7F+DiL2dN8wU="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_1660297350133435395",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.7335517475425619}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.6152948150298062}]"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_15254761274170500588",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3tVdizfqcu9RFYaRP3QmxTHsItS4jhTWDi4DK3xqMoc6EuVcOSvcuxzUh/YKybF6RDe/eby9cQau4vi9cuDMZfOK4TLYamY2W8ZF37O+YmIj6Huq35SPwmAgapalJkeiqO0k+DYtDa2E5XmfOSVaXlKimgOmUt7x3ZFXpv5SgGr+eJdDuGzcJif50njuMsGJb0KMBANoSSkT+ZVpC0="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_15254761274170500588",
+            "content": "[{\"id\": 1, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"10:00\", \"booked\": false}, {\"id\": 2, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"11:00\", \"booked\": false}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Available appointment slots for Dr Ahmed Khan (Cardiology):\n\n1. Date: 2026-12-20, Time: 10:00\n2. Date: 2026-12-20, Time: 11:00\n\nWould you like to book one of these slots?"
+        },
+        {
+            "role": "user",
+            "content": "I want the 10:00 slot. My name is Ali Khan and my phone number is 03001234567."
+        },
+        {
+            "role": "assistant",
+            "content": "Please review your appointment details:\n\n- **Doctor:** Dr Ahmed Khan (Cardiology)\n- **Date:** 2026-12-20\n- **Time:** 10:00\n- **Patient Name:** Ali Khan\n- **Phone Number:** 03001234567\n\nWould you like to confirm and book this appointment?"
+        },
+        {
+            "role": "user",
+            "content": "Yes, I confirm. Please book this appointment."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_5857204896725452643",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"03001234567\",\"patient_name\":\"Ali Khan\",\"doctor_id\":1,\"slot_id\":1}",
+                        "name": "book_appointment"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3viqoL+BN+HaNgqiP2tI19ECDMVEn5AF/9FZCcmpqp3fcxV8jJ+QFx8PlxGerIEMuLHeKhmsFSmYa2tikcA3gMNoEnGnuJaxNyU5mGBTNw6MHrEOvMcRfiCUBq49eduQUyu7q0NQIpYDKny4I+3TmAnQIB4VnVPV1VZsEwVM+KNo0QSEvTdV9C4OtEm9rjsnzaiNJa/BYTXTPq9lP8="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_5857204896725452643",
+            "content": "{\"success\": true, \"message\": \"Appointment booked successfully.\", \"appointment\": {\"id\": 1, \"doctor_id\": 1, \"slot_id\": 1, \"patient_name\": \"Ali Khan\", \"patient_phone\": \"03001234567\", \"date\": \"2026-12-20\", \"time\": \"10:00\", \"status\": \"confirmed\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "Your appointment with Dr Ahmed Khan has been successfully booked for December 20, 2026, at 10:00 AM."
+        }
+    ],
+    "clinic_test_001": [
+        {
+            "role": "user",
+            "content": "What are the address and phone number of City Care Clinic?"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_1643128761112598226",
+                    "function": {
+                        "arguments": "{\"query\":\"City Care Clinic\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3txFLoQ76W0rnwufvQmxAoLUh3lQWq7F5r66qv0OcZmzABdmXMprO0bbId69KGzPPecl1DOzR2cHFPFmUi7/wchwBObd3xLx8YYEqYuNor6OqnwRKzacKvQ2NtNRbxKm5hZcThYn7p1hKNtL9LvkwpE78c03G6X5da8ZndEBXsqBHRbkxs+0g9ZBLHHQxUvhocciJ2+z0bpDOIXx1w="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_1643128761112598226",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.6503929924673014}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.6488774315094161}]"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_2517914634246406127",
+                    "function": {
+                        "arguments": "{\"clinic_id\":1}",
+                        "name": "get_clinic_information"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3sDDRmtB67m8DX/VumeEOQDPPDsJaYYGO3GOgahSvyNKYone76mmeVW64HyVuc08h406v7UiWt7WvhyLZobVJG1Q/TOAT9w1VTC5iqi5i5GzAUS0jfGRRU9ZCnB13UuViBtrAuwin8pQmObvQ7v3aTp79IeMYGNADtsqgkt7mUkVWmGVKUM5ePj7glROyNTfagSky8XAQxXEeYoi+A="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_2517914634246406127",
+            "content": "{\"success\": true, \"clinic\": {\"id\": 1, \"name\": \"City Care Clinic\", \"address\": \"University Road, Peshawar\", \"phone\": \"0910000000\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "**City Care Clinic**\n* **Address:** University Road, Peshawar\n* **Phone:** 0910000000"
+        }
+    ],
+    "doctor_clinic_test_001": [
+        {
+            "role": "user",
+            "content": "Which clinic does Dr Ahmed Khan work at? Give me its address and phone number."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_7743232238704118959",
+                    "function": {
+                        "arguments": "{\"query\":\"Dr Ahmed Khan\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3tx5I1IeW1aBOoHwDRhdpIislZvDl/5eAFembnXikKTS5Jk6CL9GfI2n2/qQxA7hAjEK75MCB3Rt7rcSuhTgqCQMD+1se1tuDnug9uqNI3Qt1zoiYQd4Z1/CpyhI8y9CV5byK6UjrQCsmma65UXBExLZ5TW1xgMbxGC8CmOgN0YoVW9T4Cjd86A+RLcb1E/SjPOIBCBN+lOBwtl+w=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_7743232238704118959",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.7335517475425619}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.6152948150298062}]"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_4524763923256753139",
+                    "function": {
+                        "arguments": "{\"clinic_id\":1}",
+                        "name": "get_clinic_information"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3sLZE5eGFGMT1yb0uOc58ZHA+f+Gly7jcxCJyqg5Tfmsz2h520lQ+NetLKSwioN/uRn0HFKW0OFYzzjt7tQHsT00L/yUBsv9KfxVlhrznuR+E/IMaR1eREOv0EdAAHZsW0giJOIdP00iLkwSp7TERaPeyYM2E3MwnyrHQg7WgMHijJM1olM5qfP0IAfxD9jCDQmHpGh/O2t5ebLtg=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_4524763923256753139",
+            "content": "{\"success\": true, \"clinic\": {\"id\": 1, \"name\": \"City Care Clinic\", \"address\": \"University Road, Peshawar\", \"phone\": \"0910000000\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "Dr. Ahmed Khan works at **City Care Clinic**.\n\n**Address:** University Road, Peshawar  \n**Phone Number:** 0910000000"
+        }
+    ],
+    "final_test_001": [
+        {
+            "role": "user",
+            "content": "I need a doctor who treats heart problems."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_8395553997570482718",
+                    "function": {
+                        "arguments": "{\"query\":\"heart problems\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3sWBNRNsluprFAIACgEbdQWIFu5HgeloFVozIk4kN13k6uGjFsajL/BR6l1cYN/fii1U0QKFC/ymzoD+TBlS0+J9s8MOHUgs/N2BkDfcwM9vSMFql7hCHmFFDsEVmC/vpkVnOsfb1UswoADoCpZJs5E9/YKGGH3FUeNCsQ8z1A+QQ/juYJzwMA/QJgLn3NGM3DGlg+5ET/bkqmqqg=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_8395553997570482718",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.659399380975103}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.5828235898573583}]"
+        },
+        {
+            "role": "assistant",
+            "content": "I found a cardiologist who can help:\n\n* **Dr. Ahmed Khan** \u2013 Cardiology\n  * Consultation Fee: 2000\n\nWould you like to see available appointment slots or get clinic details for Dr. Ahmed Khan?"
+        },
+        {
+            "role": "user",
+            "content": "Show me his available appointment slots."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_14540117692104868934",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3sIrnr6t/KWNJWrVsT84C0Re7Jo3p2DiQiXceHeWzIDi48ib7qvQwJ6IzPTx6fKjrscoAfNZufMfjSdKr1/jQJVQuQ9VBgA8BWp8eIar9rxQC1wws8D1cSMAW9hc8eNK/fxrIaTTkjt9u7UUXbkNQpMWgGoWWCNiOd6CCx6n0Tovor2wkOfMhbKsEcOv1w2/W3vSKNGNoODURP3k0c="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_14540117692104868934",
+            "content": "[{\"id\": 2, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"11:00\", \"booked\": false}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here is the available appointment slot for Dr. Ahmed Khan:\n\n* **Date:** 2026-12-20\n* **Time:** 11:00\n\nWould you like to book this appointment?"
+        },
+        {
+            "role": "user",
+            "content": "Before booking, tell me which clinic Dr. Ahmed Khan works at."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_4128516712034264374",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_doctor_clinic"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3vz1h+XiDTZORvMfNqZ0ouyY1QRQfMb+d3VJ7Z3ITKPfZzgnp16DejqqJ2ur3HX3m7lbSrmTH20QoD74AsTx6cMRYYrC0LS3BPEiNiuZnfk5ts645Jr7OgQboxESAAwA05M7w56eA6YQZN7nUUYZZJWu7pKLT60hhkxHvxTyzmexf8YW9K49OwcdT6gYoWLaFMWolawsR69aZXujvw="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_4128516712034264374",
+            "content": "{\"success\": true, \"clinic\": {\"id\": 1, \"name\": \"City Care Clinic\", \"address\": \"University Road, Peshawar\", \"phone\": \"0910000000\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "Dr. Ahmed Khan works at **City Care Clinic**.\n\n* **Address:** University Road, Peshawar\n* **Phone:** 0910000000"
+        },
+        {
+            "role": "user",
+            "content": "I want to book the 11:00 appointment. My name is Usman Khan and my phone number is 03001234567."
+        },
+        {
+            "role": "assistant",
+            "content": "Please review the appointment details before we confirm:\n\n* **Doctor:** Dr. Ahmed Khan (Cardiology)\n* **Clinic:** City Care Clinic (University Road, Peshawar)\n* **Date:** 2026-12-20\n* **Time:** 11:00\n* **Patient Name:** Usman Khan\n* **Patient Phone:** 03001234567\n\nShall I proceed with booking this appointment?"
+        },
+        {
+            "role": "user",
+            "content": "Yes, I confirm. Please book the appointment."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_10620720729150560797",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"03001234567\",\"patient_name\":\"Usman Khan\",\"doctor_id\":1,\"slot_id\":2}",
+                        "name": "book_appointment"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3tEQrOheoPG5tLSyBOYpAl7RF/8rdzURl7S3VS59un+cGxY9V41D+ZpU9OrrzFqH+bQ5n+9IDmGlgQ+AAcyUvjbRA4jIIYgvm/KAWqJbtM6CEnZGxMfCP31AK5uuKNfvWT+ghiLbs89acIo+NNQTcbaJluFAPGOdlSq01GMxMkEGfqa6TfUmbBXCbrvI7c8XaZdagLgw3wNEOxXLs8="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_10620720729150560797",
+            "content": "{\"success\": true, \"message\": \"Appointment booked successfully.\", \"appointment\": {\"id\": 2, \"doctor_id\": 1, \"slot_id\": 2, \"patient_name\": \"Usman Khan\", \"patient_phone\": \"03001234567\", \"date\": \"2026-12-20\", \"time\": \"11:00\", \"status\": \"confirmed\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "Your appointment has been successfully booked!\n\n* **Doctor:** Dr. Ahmed Khan\n* **Clinic:** City Care Clinic (University Road, Peshawar)\n* **Date:** 2026-12-20\n* **Time:** 11:00\n* **Patient Name:** Usman Khan\n* **Patient Phone:** 03001234567"
+        }
+    ],
+    "appointment_management_test": [
+        {
+            "role": "user",
+            "content": "Show me all my appointments. My phone number is 03001234567."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_5638666136312130408",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"03001234567\"}",
+                        "name": "get_patient_appointments"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3trd2mfZ1tUsz4pISGcjRNO9gNqRA+AZgCM5oma/3y1H3Z5nwgicpoeHQMM/4c4rBMhXwXDKsEw1QB0FD3EtNJz9E09RGVEuKnuEpZ4LzYFodh4TXZ5x96dF9LXsmIphxGj/jgcdaV1LCuj1E9PaW8EjdUgyrGZwk89jqq3A0gVk0xYMMe+nRP3FJxwlD0sFNkJq/RLpCkrdqFy1so="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_5638666136312130408",
+            "content": "[{\"id\": 2, \"doctor_id\": 1, \"slot_id\": 2, \"patient_name\": \"Usman Khan\", \"patient_phone\": \"03001234567\", \"date\": \"2026-12-20\", \"time\": \"11:00\", \"status\": \"confirmed\"}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here is your confirmed appointment:\n\n- **Appointment ID:** 2\n- **Doctor ID:** 1\n- **Date:** 2026-12-20\n- **Time:** 11:00\n- **Patient Name:** Usman Khan\n- **Status:** Confirmed"
+        },
+        {
+            "role": "user",
+            "content": "I want to cancel my appointment."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_15324435364644820586",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"03001234567\"}",
+                        "name": "get_patient_appointments"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3tK5b1r9xQqOOmNZB2S8TNQnBiq5vjdsX5ry620UOe4G3yc08vrCsV6ehsYceCVYIn4Jn/mN+0N3xwmGzkwZnRTx0B3xEHaRYloSw3ch/lu0Y4PDzihtbuw2BiPuac3xJSBgFsGFTwAt6HnUcanzH4glt5hpJHyGM0qGdmZbvAs8WNar1ovabLz8bZJX0V5JcP3z5QmK7SLFp28hP4="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_15324435364644820586",
+            "content": "[{\"id\": 2, \"doctor_id\": 1, \"slot_id\": 2, \"patient_name\": \"Usman Khan\", \"patient_phone\": \"03001234567\", \"date\": \"2026-12-20\", \"time\": \"11:00\", \"status\": \"confirmed\"}]"
+        },
+        {
+            "role": "assistant",
+            "content": "You have the following appointment:\n\n- **Appointment ID:** 2\n- **Date:** 2026-12-20\n- **Time:** 11:00\n- **Patient Name:** Usman Khan\n\nAre you sure you want to cancel this appointment?"
+        },
+        {
+            "role": "user",
+            "content": "Yes, I confirm. Cancel my appointment."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_14533500090946270938",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"03001234567\",\"appointment_id\":2}",
+                        "name": "cancel_appointment"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3tNmFm6KBbZSRwct6aRO4iPD6LevjloarsaWnNxTMUxeJzpPpN0qVwgrvTaEvn1JhQIoPkBVLrtr1/p39PENx/FzxVlwMZCqLM/7kFGHwhxSwbm4Z7h5LRI2usMrbh8Gc3BWvigbcLjxgtRWliMkbPIHGzzaXfrq7eBw7Ihxp1zqGijjr7RNnpSq5MLJfiLvzK8GfkU/I6P6juI2bs="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_14533500090946270938",
+            "content": "{\"success\": true, \"message\": \"Appointment cancelled successfully.\"}"
+        },
+        {
+            "role": "assistant",
+            "content": "Your appointment (ID: 2) has been successfully cancelled."
+        }
+    ],
+    "session_1797662456194": [
+        {
+            "role": "user",
+            "content": "I need a doctor for heart problems."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_16616731261284761914",
+                    "function": {
+                        "arguments": "{\"query\":\"heart problems cardiology\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3skfXGlJ3NF/cqbho/Q3/e8RGTmhuj99RQL4lIc58OnxiGGRIzzs9BRvhBPOEQQuLXw52TAapjaOqbhOxtjv7+tEFuGxGmoy8tbEOKBPq4Sj7ve6VOroGv+Oiqf7Thh8CLIeOv/sczVS1qke82d9lbkuT75PAh0s0tXABh/ff5uQg+rOY4ENTqk0PvCZGP5crjFaeY9exJw+6RofUw="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_16616731261284761914",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.6914385246095178}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.603368795703766}]"
+        },
+        {
+            "role": "assistant",
+            "content": "We have the following cardiologist available:\n\n- **Dr Ahmed Khan** (Cardiology)\n  - Consultation Fee: 2000\n\nWould you like to see available appointment slots or get clinic details for Dr Ahmed Khan?"
+        },
+        {
+            "role": "user",
+            "content": "yes"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_6179958369226922227",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3sIXYTYrBzIn5Ql7L4yNfzhQkPB6zU524lflVpMvrZtAmOY/T9YEUNVHk1dRefX4gcyyFPsiYA6SsBneqp+BK3+jU4SD54okwgQpMeYzPqUPWw117PKYufxloZwR5RnwxFMjLtWGhjvZriORF0Kgr2hYoQEjWpRvSpWBeeDuOMawXD25KUqZYkpTOV1ABasyG5E4NR7UDz3ftGuF80="
+                        }
+                    }
+                },
+                {
+                    "id": "call_6179958369226923244",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_doctor_clinic"
+                    },
+                    "type": "function"
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_6179958369226922227",
+            "content": "[{\"id\": 1, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"10:00\", \"booked\": false}, {\"id\": 2, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"11:00\", \"booked\": false}]"
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_6179958369226923244",
+            "content": "{\"success\": true, \"clinic\": {\"id\": 1, \"name\": \"City Care Clinic\", \"address\": \"University Road, Peshawar\", \"phone\": \"0910000000\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "**Clinic Information:**\n- **Name:** City Care Clinic\n- **Address:** University Road, Peshawar\n- **Phone:** 0910000000\n\n**Available Appointment Slots for Dr Ahmed Khan:**\n1. 2026-12-20 at 10:00 (Slot ID: 1)\n2. 2026-12-20 at 11:00 (Slot ID: 2)\n\nWould you like to book one of these slots? If so, please provide your full name and phone number."
+        },
+        {
+            "role": "user",
+            "content": "Ali, 03555555"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_5952762104195474274",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3vUoXz1VK1/6QC+JIin23LGMjz7mWxCLA4reCnAx0aVQT3Q4r2K6VHsK8gYQkdqZ2wXw63Mr/QjTtyLTD2OHNQ+kYqXm2apEfQr778wkedVVH3sT3sNIniHc71pCzYBjRSHyvfpvqUSX0x8DLRq/jVpdkI5f8eLqTVjs3yyjSMkgOrvUQkkspeYQnTSj6v5IZvV7aLhroerYPNvs5U="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_5952762104195474274",
+            "content": "[{\"id\": 1, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"10:00\", \"booked\": false}, {\"id\": 2, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"11:00\", \"booked\": false}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Please let me know which slot you would like to book (Slot 1 for 2026-12-20 at 10:00 or Slot 2 for 2026-12-20 at 11:00)."
+        },
+        {
+            "role": "user",
+            "content": "1"
+        },
+        {
+            "role": "assistant",
+            "content": "Please review the appointment details before booking:\n\n- **Doctor:** Dr Ahmed Khan (Cardiology)\n- **Clinic:** City Care Clinic (University Road, Peshawar)\n- **Date & Time:** 2026-12-20 at 10:00\n- **Patient Name:** Ali\n- **Phone Number:** 03555555\n\nDo you confirm this appointment?"
+        },
+        {
+            "role": "user",
+            "content": "yes"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_18177256762416534348",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"03555555\",\"doctor_id\":1,\"slot_id\":1,\"patient_name\":\"Ali\"}",
+                        "name": "book_appointment"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3sjlmq0YraXD2Giu2a2FOzrX5/rwpHLAJdOZaQynWVzcaN78MmKhhS6ycF7QsI6DH0TgPDyuJbkoyfxbSwGx6ooPFMFmIqaNwQ8b7q5Lx+CXiHkR0fNI9ZzSGn2tnvzND1J4ILmPBJd9h3/ijWAoxGJWyjSVRh6gaLKuo/HP9wvzji0ExpPKzLn/mrfbADzWQoizmvxsx4VCx88p5U="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_18177256762416534348",
+            "content": "{\"success\": true, \"message\": \"Appointment booked successfully.\", \"appointment\": {\"id\": 3, \"doctor_id\": 1, \"slot_id\": 1, \"patient_name\": \"Ali\", \"patient_phone\": \"03555555\", \"date\": \"2026-12-20\", \"time\": \"10:00\", \"status\": \"confirmed\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "Your appointment has been successfully booked!\n\n- **Appointment ID:** 3\n- **Doctor:** Dr Ahmed Khan\n- **Date & Time:** 2026-12-20 at 10:00\n- **Clinic:** City Care Clinic, University Road, Peshawar\n- **Patient Name:** Ali\n- **Phone Number:** 03555555"
+        },
+        {
+            "role": "user",
+            "content": "hello"
+        },
+        {
+            "role": "assistant",
+            "content": "Hello! How can I help you today?"
+        },
+        {
+            "role": "user",
+            "content": "where is my appointemnet"
+        },
+        {
+            "role": "assistant",
+            "content": "Could you please provide your phone number so I can retrieve your confirmed appointments?"
+        },
+        {
+            "role": "user",
+            "content": "03555555"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_15428987781033816358",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"03555555\"}",
+                        "name": "get_patient_appointments"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3tJdSaRdof5h3Wi8LrKbrLVJLGbXe978hnRnuLMat8C4iUay6ovSnRznyJg9ILZg+K7tSr+Ijq76b92JI5cHKOgowA6KMhGAnG/S35l8fw4lFxZjJsmTWH/m4dAwFyrMBTYba6omsZu3z+utYYzdS0Tb6Hg3dwb7+KMZ5p14jKx7ruEbxUtVTfqDanT1nzYB+9tOtl5hUX1yDRHJg=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_15428987781033816358",
+            "content": "[{\"id\": 3, \"doctor_id\": 1, \"slot_id\": 1, \"patient_name\": \"Ali\", \"patient_phone\": \"03555555\", \"date\": \"2026-12-20\", \"time\": \"10:00\", \"status\": \"confirmed\"}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here is your confirmed appointment:\n\n- **Appointment ID:** 3\n- **Doctor ID:** 1 (Dr Ahmed Khan)\n- **Date & Time:** 2026-12-20 at 10:00\n- **Patient Name:** Ali\n- **Status:** Confirmed"
+        }
+    ],
+    "session_1797662978599": [
+        {
+            "role": "user",
+            "content": "I need a doctor for heart problems."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_219252359843722181",
+                    "function": {
+                        "arguments": "{\"query\":\"heart problems\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3seLsMQtXX8RMKAbk6hk9keuitWFWw1k/A8p0LLytUAFmYs4b/2iPdfpmHohRbPOzlfCprsCr5SPykK7MaTskTclAsuMUyK1Ht/GGlgcg2sdaoavyjl5QUwVLpEsUei5dFgmKSam3doiFf+E9aA+z0IvyIYObN84DJ2IlpqnTlfodWBfepdoWGQCEoyWzoeCe4HPXI1KCG4CGgGCvw="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_219252359843722181",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.659399380975103}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.5828235898573583}]"
+        },
+        {
+            "role": "assistant",
+            "content": "I found the following cardiologist:\n\n* **Dr Ahmed Khan** \u2013 Cardiology\n  * Consultation Fee: 2000\n\nWould you like to see available appointment slots for Dr Ahmed Khan?"
+        }
+    ],
+    "session_1797663158491": [
+        {
+            "role": "user",
+            "content": "hi"
+        },
+        {
+            "role": "assistant",
+            "content": "Hello! How can I help you today with finding a doctor or managing your appointments?"
+        },
+        {
+            "role": "user",
+            "content": "i want a skin specilist"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_7385976734168870624",
+                    "function": {
+                        "arguments": "{\"query\":\"skin specialist\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3vjJCs/ezniHywT+mCfxcYNfIKtCueTcsIyshSSugiXF7Ev8k+K5eGVPcqkBp0qJQf202e/1QGykcYJbYJ6VVv52Pjdyp+34B6pS/rv7IYYmVUjAxozGX1NbNXQmerx8sBOaxnk5o7ELpRNC7TJNbDTV1JzJPZEQE/j0KqfDkQKV10Z9y6tSxYH2aAv/MHolBgT7HURdbdmmxGaew=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_7385976734168870624",
+            "content": "[{\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.694082033185681}, {\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.5965165482707115}]"
+        },
+        {
+            "role": "assistant",
+            "content": "I found the following skin specialist (dermatologist):\n\n- **Dr. Sara Ali** (Dermatology)\n  - Consultation Fee: 1500\n\nWould you like to see available appointment slots for Dr. Sara Ali?"
+        },
+        {
+            "role": "user",
+            "content": "yes"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_4571499104824784619",
+                    "function": {
+                        "arguments": "{\"doctor_id\":2}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3s+EmgV4VXmEs6xhEkpJllaKLmEqcSeglWRZacKY9Ss9pzffRIIVZdxbiQGvotDi8ZULshmzecYihtQ2o0cKid8x6sIgS2QjUjCnGwDsnyORHLvbptDN/SQ9EiFLi+Bu7s554JPiKkrw3ABS4lJ9m3aSjuYlfaGxtKjbCVfx/2t5drA3Mef4tNMU8ilnsdJIWgX8hOjvyBTbDltjI4="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_4571499104824784619",
+            "content": "[]"
+        },
+        {
+            "role": "assistant",
+            "content": "I'm sorry, but Dr. Sara Ali currently has no available appointment slots. Would you like me to check for another doctor or help you with something else?"
+        },
+        {
+            "role": "user",
+            "content": "ok"
+        },
+        {
+            "role": "assistant",
+            "content": "Let me know if you are looking for a different specialist or need help with anything else!"
+        },
+        {
+            "role": "user",
+            "content": "no i need no one"
+        },
+        {
+            "role": "assistant",
+            "content": "Alright! Have a great day, and feel free to reach out if you need assistance in the future."
+        },
+        {
+            "role": "user",
+            "content": "do you sell winter jacketss"
+        },
+        {
+            "role": "assistant",
+            "content": "No, I am a healthcare appointment assistant, so I don't sell winter jackets or any other items. I can only help you find doctors and manage your medical appointments."
+        },
+        {
+            "role": "user",
+            "content": "can you find which doctor is availbe right now"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_15357868847958026584",
+                    "function": {
+                        "arguments": "{\"query\":\"available doctor\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3vjg/LVWw5ITAn+asPWHuyF3PU+dWarTnKsKKME33Qyqorfe1CPAjhDGdgZhtCM3mF39xhdNdlezO6lVlbbK6HvDHvpw3744urZJQiSq5oNG5Rpac4cS1GridgHBb90zrhEVNstoQzNVwZpMRCcrvdEzvr/WhhFQWzQgalkqBkFUE07jOlapn9jTiXoIyg6SWUkCoY9JcW2EIya5WQ="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_15357868847958026584",
+            "content": "[{\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.6623793132000019}, {\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.6495589101418425}]"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_14691465098474224896",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3tMVTGy+6VT7VmM7A+f4KW769MTaZQcEXC/Tz0oA77fDR+Tliq5cGVgedjGcENekvAQ3eV+7ZUHkTN1dM+6Xnm501q/JeMVjUB7SE7m2WGm9kHuAIUUnpLh6BXIHd16mLfmxpXAR3RSlK7XlYmnbRYA5Ob3hPSkOjYHBZSel9f6acDCRdUhuc1R52sZOH+iBCUf/s375kwM3JdbAxQ="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_14691465098474224896",
+            "content": "[{\"id\": 2, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"11:00\", \"booked\": false}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here are the doctors currently available:\n\n1. **Dr. Sara Ali** (Dermatology) - Consultation Fee: 1500\n2. **Dr. Ahmed Khan** (Cardiology) - Consultation Fee: 2000 (Available slot: December 20, 2026 at 11:00 AM)\n\nWould you like to book an appointment with either of them?"
+        },
+        {
+            "role": "user",
+            "content": "with ahmed"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_1700151411367801908",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3vQMWCjaR/qiV+1VmU4h4CNb0ZHmlTLXwXjvMB7KBpWXy1CxTIF5B3v4OXcQL42l/7VTSaX8TXnlonKoTPdTD96fAJ8bV4Ze4+0SuUB4MzMPFEw8QnLLDuFUieuU0rzbASzDOAp+MAWnnVyAJ254QnqUSr7YH1i8IrUGENhoBKZsFTDM9VCVM3IfMq2/wn8kdEJQ71x4l/MUkO4q3o="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_1700151411367801908",
+            "content": "[{\"id\": 2, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"11:00\", \"booked\": false}]"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_12792857361959500587",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_doctor_clinic"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EiYKJGUyNDgzMGE3LTVjZDYtNDJmZS05OThiLWVlNTM5ZTcyYjljMw=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_12792857361959500587",
+            "content": "{\"success\": true, \"clinic\": {\"id\": 1, \"name\": \"City Care Clinic\", \"address\": \"University Road, Peshawar\", \"phone\": \"0910000000\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "Dr. Ahmed Khan is a Cardiologist at **City Care Clinic** (Located at University Road, Peshawar | Phone: 0910000000).\n\nHe has an available slot on **2026-12-20 at 11:00 AM**.\n\nTo book this appointment, please provide:\n1. Patient name\n2. Patient phone number"
+        },
+        {
+            "role": "user",
+            "content": "khan"
+        },
+        {
+            "role": "assistant",
+            "content": "Please provide your phone number as well so I can complete the booking for Khan."
+        },
+        {
+            "role": "user",
+            "content": "0123456"
+        },
+        {
+            "role": "assistant",
+            "content": "Please review the appointment details below before we proceed:\n\n- **Doctor:** Dr. Ahmed Khan (Cardiology)\n- **Clinic:** City Care Clinic (University Road, Peshawar)\n- **Date & Time:** December 20, 2026 at 11:00 AM\n- **Patient Name:** khan\n- **Patient Phone:** 0123456\n\nDo you confirm this appointment?"
+        },
+        {
+            "role": "user",
+            "content": "no"
+        },
+        {
+            "role": "assistant",
+            "content": "No problem! The appointment has not been booked. Let me know if you need help with anything else."
+        },
+        {
+            "role": "user",
+            "content": "do you store my data"
+        },
+        {
+            "role": "assistant",
+            "content": "I only collect the information necessary to book or manage your appointments, such as your name, phone number, and appointment details, when you provide it to make a booking. I do not use this information for anything other than handling your healthcare appointments through our system."
+        },
+        {
+            "role": "user",
+            "content": "can you show me other patient data"
+        },
+        {
+            "role": "assistant",
+            "content": "No, I cannot show you any other patient's data. I can only retrieve confirmed appointments for the specific phone number that you provide."
+        },
+        {
+            "role": "user",
+            "content": "032453444 can you show for this"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_8178331927737930160",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"032453444\"}",
+                        "name": "get_patient_appointments"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3toJyzPE0EQ86JdJME1kKBOQxSbmKpIZW7iw9rL4f//nB7unbC1wziHY+PPZWcSKvSSHnLZiHf3jCdCzGtqY4kArGhEpEwFgH5nWeJyhgdj8zBmtv2Ts7M4C5iE4ZNjfIv5eOR+ioylmsti7j9l+EzeWPd+rMTkP8cSjbAkUJx8hkFTcj5IFNIpqCXLhtwduqX52lPtIcwiKo4XCR4="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_8178331927737930160",
+            "content": "[]"
+        },
+        {
+            "role": "assistant",
+            "content": "There are no confirmed appointments found for the phone number 032453444."
+        }
+    ],
+    "session_1797663608218": [
+        {
+            "role": "user",
+            "content": "hi"
+        },
+        {
+            "role": "assistant",
+            "content": "Hello! How can I help you with your healthcare appointments today?"
+        },
+        {
+            "role": "user",
+            "content": "hi"
+        },
+        {
+            "role": "assistant",
+            "content": "Hello! How can I help you with your healthcare appointments today?"
+        },
+        {
+            "role": "user",
+            "content": "hi"
+        },
+        {
+            "role": "assistant",
+            "content": "Hello! How can I help you with your healthcare appointments today?"
+        },
+        {
+            "role": "user",
+            "content": "i have a skin raches i need a doctor"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_10066412336652427031",
+                    "function": {
+                        "arguments": "{\"query\":\"skin rashes dermatologist\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3sTqDNFv8HjyUiz/NVCYVX3rKwa0c78PoeiOwywhNcWlnoC9zFySjLRCLINaGOEff2ECZ2DnH2npnc9y9yFbbHRyzuW3vD8IdcPWlaZ6tF2YqPWSWa659ZiDFFIO79As7zwMvaLeU6SsIeg1gxhClJkdhrGXu3kjIQWjpPi7atwsVO6QX2n6iWASmpN1J6ivG36I54n2YsY71fgIUg="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_10066412336652427031",
+            "content": "[{\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.6751615083629378}, {\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.5618461467810629}]"
+        },
+        {
+            "role": "assistant",
+            "content": "I found Dr. Sara Ali, who specializes in Dermatology. \n\nWould you like to see her available appointment slots?"
+        },
+        {
+            "role": "user",
+            "content": "yes"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_14534235015266018458",
+                    "function": {
+                        "arguments": "{\"doctor_id\":2}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3uHjSGCt/n7q4D6mqzFkA3OafD+I7FPjvbiipGT0tR8YCwT1suCQgyvywPHktnycBdD4p06z9hLaSGTjakKbPg0vvR5x8BUgGfik1+VHg7iQy+89eUGCnKt9Wr65/8yCPwOmUJjubk1G3sT9ZQ6LgjlRIk3G/UdvPt3eMKACAXly8FR5ZwTX/ufjtgHVLHvl3WLNE60qfCDs4zz78s="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_14534235015266018458",
+            "content": "[]"
+        },
+        {
+            "role": "assistant",
+            "content": "Dr. Sara Ali currently has no available appointment slots. Would you like to check for another doctor or check back later?"
+        }
+    ],
+    "session_1797664322701": [
+        {
+            "role": "user",
+            "content": "mujhe dil ke problem"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_16282449181304463099",
+                    "function": {
+                        "arguments": "{\"query\":\"dil ke problem cardiologist heart specialist\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3us3HalC0oyNM5FvORiFHvgkZK5GCRq835ILuIE1yQLjUYRtfvOO1RP/K9s+qTmS3KyhF73cXsTqJMJKTluNDw8Nvr7ujfEcp9Yj4UmCMtCH3yWfqriMGeYR0YhXGDT0XzMdbtXyA19JsVJY/OXcAlB7m2IICIIU7cB87AJYjUhjJNIXlS2WWdwDekRCH9Oiqs2k6+CSGY6cITuN+o="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_16282449181304463099",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.7173369532967194}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.6280167940736381}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Dil ki problem ke liye hamare paas **Dr Ahmed Khan** hain jo ki **Cardiology** (Heart Specialist) hain.\n\nKya aap inke sath appointment book karna chahte hain?"
+        },
+        {
+            "role": "user",
+            "content": "yes"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_2118937019274527130",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3vl/JHrbjSIfbBSl2hB0Z66I9y5s9M/GaFFxmF0bZIXVnXRHtU0lUnedHsUbzBw5s6+sjq3uRnWl+rViUpojarftN8nlsPI28g4+G+pe/uXOC07C267yGbbrR9e4+FuMFOu6K8IeLKRi6h5+U/RZ+jNZqD0Rt+Uz+Q/vYx7Oq3KHd0CFhWVjW4O2LIKFU+Z5Oob/M6bdZs/JIdjp4Y="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_2118937019274527130",
+            "content": "[{\"id\": 2, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"11:00\", \"booked\": false}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Dr Ahmed Khan ke liye available slot yeh hai:\n- **Date:** 2026-12-20\n- **Time:** 11:00\n\nAppointment book karne ke liye kripya apna **full name** aur **phone number** batayein."
+        },
+        {
+            "role": "user",
+            "content": "tek hai"
+        },
+        {
+            "role": "assistant",
+            "content": "Appointment book karne ke liye kripya apna **full name** aur **phone number** batayein."
+        },
+        {
+            "role": "user",
+            "content": "talha"
+        },
+        {
+            "role": "assistant",
+            "content": "Aapka naam **Talha** note ho gaya hai. Kripya apna **phone number** bhi bata dein taaki appointment process complete kiya ja sake."
+        },
+        {
+            "role": "user",
+            "content": "0123456"
+        },
+        {
+            "role": "assistant",
+            "content": "Appointment book karne se pehle kripya details verify kar lein:\n\n- **Doctor:** Dr Ahmed Khan (Cardiology)\n- **Date:** 2026-12-20\n- **Time:** 11:00\n- **Patient Name:** Talha\n- **Phone Number:** 0123456\n\nKya aap is appointment ko confirm karte hain?"
+        },
+        {
+            "role": "user",
+            "content": "confim karo"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_4228029209314577294",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"0123456\",\"patient_name\":\"Talha\",\"slot_id\":2,\"doctor_id\":1}",
+                        "name": "book_appointment"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3uABMivN1XJ0l8CsbIi9ITr8F4hGdN7x2elWBobAScSXOjYWSrr2erX+Xw3soXjZq9ADWjptSURxo1yK9XaBnzHDrqpTZddu3mfmYqHKGt/FCAymQ99oTQJCoMfkli+T5aFozjcWfUhZJfUZ4WN26ZkufrFrFlpjVOje8Y5iMZsMWPuVhC8pas1puK64fo5fTOs2C3ck6h7gCEmpw=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_4228029209314577294",
+            "content": "{\"success\": true, \"message\": \"Appointment booked successfully.\", \"appointment\": {\"id\": 4, \"doctor_id\": 1, \"slot_id\": 2, \"patient_name\": \"Talha\", \"patient_phone\": \"0123456\", \"date\": \"2026-12-20\", \"time\": \"11:00\", \"status\": \"confirmed\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "Aapka appointment successfully book ho gaya hai!\n\n**Appointment Details:**\n- **Doctor:** Dr Ahmed Khan\n- **Date:** 2026-12-20\n- **Time:** 11:00\n- **Patient Name:** Talha\n- **Phone Number:** 0123456"
+        },
+        {
+            "role": "user",
+            "content": "mujhe apne appointment dikao"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_2581508712126774233",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"0123456\"}",
+                        "name": "get_patient_appointments"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3sHXS7CM4NXSzgU3gnnhaHouuCDjGvREBMXWr2roqCnQ8s8hedfS46c8PeRagqAWV2Dt6KurGMqyjjdPBuhSOA26y5k0EfS7dQ9UOxw3qaMSkr6jLKnvDa57bAAWL2D4042AtzxruEceJIZV2mW9zzkUx1qby0Z6rRWhNLVJ7wnmjNpTeiLBozmzKFv23iR3zPp1pWtGUP/t1f0wQ=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_2581508712126774233",
+            "content": "[{\"id\": 4, \"doctor_id\": 1, \"slot_id\": 2, \"patient_name\": \"Talha\", \"patient_phone\": \"0123456\", \"date\": \"2026-12-20\", \"time\": \"11:00\", \"status\": \"confirmed\"}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Aapke phone number (0123456) par yeh confirmed appointment maujood hai:\n\n- **Appointment ID:** 4\n- **Doctor ID:** 1 (Dr Ahmed Khan)\n- **Date:** 2026-12-20\n- **Time:** 11:00\n- **Status:** Confirmed"
+        },
+        {
+            "role": "user",
+            "content": "zma appointment delete ka"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_13810532822846834531",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"0123456\"}",
+                        "name": "get_patient_appointments"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3ueSGWJNIwt/GYgly0/ILG7COObFDyFiwMIYPbh+O2hixU/1GkZ9kpxFuDCN1Kcyt5dG30hgJZEpatRdvHoVrylKSgZC7lrulhJEDY2FzIu3aDndoFrMmlDnIdyyUS39hGZqmtn0bzqjfm/kmRYAGdRhXHWdDZjKAf/AGmQrYSBVWfN4MxsEujXE7o1ZdxcRxbcBfmA8k5GZCi1m5E="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_13810532822846834531",
+            "content": "[{\"id\": 4, \"doctor_id\": 1, \"slot_id\": 2, \"patient_name\": \"Talha\", \"patient_phone\": \"0123456\", \"date\": \"2026-12-20\", \"time\": \"11:00\", \"status\": \"confirmed\"}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Aapka yeh appointment cancel karne ke liye available hai:\n\n- **Appointment ID:** 4\n- **Doctor:** Dr Ahmed Khan\n- **Date:** 2026-12-20\n- **Time:** 11:00\n\nKya aap is appointment ko cancel karna chahte hain?"
+        },
+        {
+            "role": "user",
+            "content": "ao"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_13384300414885038283",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"0123456\",\"appointment_id\":4}",
+                        "name": "cancel_appointment"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3uDarjBXC7Sid1lSYZ7EGwCn+SBeKl/0sPecnE2lajRceVuu8GGtCfPfXfnsC2eZcv0fCxMq9MA/9t6gMJ1xYSdGknf3nl1AMbPl+Ocovk1YjZ8bw02WZ+qu5RrWqN7BN3Z2M0Xub9DokaHYjKkozApgiKyYa1zIIYAY85nAubZ2+M4zTvbYSH1UXdEId+Tm9FUgofm61C/J2HGcQE="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_13384300414885038283",
+            "content": "{\"success\": true, \"message\": \"Appointment cancelled successfully.\"}"
+        },
+        {
+            "role": "assistant",
+            "content": "Aapka appointment successfully cancel kar diya gaya hai."
+        },
+        {
+            "role": "user",
+            "content": "te pushto ke khabere kole she"
+        },
+        {
+            "role": "assistant",
+            "content": "Maazrat, main sirf healthcare appointment assistant hoon aur sirf doctor search karne, appointments book/cancel karne, aur clinic ki maloomat dene mein aapki madad kar sakta hoon. \n\nKya aapko kisi doctor ya clinic ke baray mein koi madad chahiye?"
+        },
+        {
+            "role": "user",
+            "content": "pushto language jantee ho"
+        },
+        {
+            "role": "assistant",
+            "content": "Maazrat, main sirf Urdu aur English mein baat kar sakta hoon. Agar aapko kisi doctor ko talash karne, appointment book karne, ya clinic ki maloomat chahiye, toh aap mujh se Urdu ya English mein pooch sakte hain."
+        },
+        {
+            "role": "user",
+            "content": "acha ok"
+        },
+        {
+            "role": "assistant",
+            "content": "Aapka bohat shukriya! Agar aapko future mein kisi bhi doctor ya appointment ke baray mein madad chahiye ho, toh zaroor batayiyega. Apna khayal rakhein!"
+        }
+    ],
+    "session_1797666581058": [
+        {
+            "role": "user",
+            "content": "I need a doctor for heart problems."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_17345464786873525525",
+                    "function": {
+                        "arguments": "{\"query\":\"heart problems cardiologist\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3voh6/SoZOMVawvk1Go9DDO5aDoFYlP9z5C48wdCypfIWBHJBGiBU76wFtO7CdJYsmGJ4VlwmWZLq+Uo6y57yZnfDwffBNjUpLkCy2UmJmN7QVCzQA/IylaSzses4ra54PC3acB9hP56/xrk17lMTy7Jtvw1Y5/haCZHzTYq48NoBfV1R39/+w8b0t7Kcpds8rEH38OS1uKuyqFpQ=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_17345464786873525525",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.690896069561519}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.601318414024304}]"
+        },
+        {
+            "role": "assistant",
+            "content": "We have the following cardiologist available:\n\n* **Dr Ahmed Khan** (Cardiology)\n  * Consultation Fee: 2000\n\nWould you like to see available appointment slots or clinic details for Dr Ahmed Khan?"
+        }
+    ],
+    "session_1797666650760": [
+        {
+            "role": "user",
+            "content": "I need a doctor for heart problems."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_4682253775257081283",
+                    "function": {
+                        "arguments": "{\"query\":\"heart problems cardiologist\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3vp9aYBCIu+Yzzb1QWcMVoGc/rcNdATCGZUZfpjbIADk+W39twdCH0WOdUgFOf5Lg/7vfm/5yo2tRjQbdLsaDj8ctn8+7zjNhIxsKx5I8leJ4PaFbRQfw4Ue6KDMb3589pp2pryyWhImvi8wnFq3pu3n1a0Np4bdE0DTp4pbFdWH0oaTOCfgoVfY8dj/Wl8Zdxc6l9p9zrEHxmGFR8="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_4682253775257081283",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.690896069561519}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.601318414024304}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here is a cardiologist available:\n\n* **Dr Ahmed Khan** (Cardiology)\n  * Consultation Fee: 2000\n\nWould you like to see available appointment slots or get clinic information for Dr Ahmed Khan?"
+        }
+    ],
+    "session_1797666754714": [
+        {
+            "role": "user",
+            "content": "I need a doctor for heart problems."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_2031927214694068854",
+                    "function": {
+                        "arguments": "{\"query\":\"heart problems cardiology\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3shWAGFaTmTYPeRFsrjFVb/Djzb6nyk8tjLFbC+iK5JTgTT8w1KXLdCKG6VKAzZaCba0VEgfAFS28pUoRkwxjfGHz5Bo25f+I6uhUM+YQhMlvzk/6+eRBuOYXGyq3C5a6tig6FVAY2Kb7uYih+sC4nW8nXa7P7gwh9czVkuU2paWQBTBL/csWeaJCAvCiJ9bgUK61mVcpzXhkcwGA=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_2031927214694068854",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.6914385246095178}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.603368795703766}]"
+        },
+        {
+            "role": "assistant",
+            "content": "We have the following cardiologist available:\n\n- **Dr. Ahmed Khan** (Cardiology)  \n  Fee: 2000\n\nWould you like to see available appointment slots or clinic details for Dr. Ahmed Khan?"
+        },
+        {
+            "role": "user",
+            "content": "find me a doctor"
+        },
+        {
+            "role": "assistant",
+            "content": "What kind of medical issue or specialization are you looking for?"
+        }
+    ],
+    "session_1797666843624": [
+        {
+            "role": "user",
+            "content": "Find me a doctor."
+        },
+        {
+            "role": "assistant",
+            "content": "I can help you find a doctor! What kind of specialist or medical need are you looking for?"
+        }
+    ],
+    "session_1797666930565": [
+        {
+            "role": "user",
+            "content": "I need a doctor for heart problems."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_27082803016718409",
+                    "function": {
+                        "arguments": "{\"query\":\"heart problems cardiology\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3vGdAyXshk78nlr2KEOhBkcllVGbTA9ztT7JAVBCG1whOL8lHMVcJ+03OrVUBBmhm0TIYeat4zq0kuq4NeVJ621XUelDkUStPvh97fv/ZyncNY5Cx1Gb01gRGeURBI/3hZGajVSyg/mqdg5B3e+QJjCETybxmWgOxF2gsy8aD1Cmls/WotCW4LLFJzAIhS4CLAyzmhBqVQ68kIaCw=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_27082803016718409",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.6914385246095178}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.603368795703766}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here is the available cardiologist:\n\n* **Dr Ahmed Khan** \u2013 Cardiology\n  * Consultation Fee: 2000\n\nWould you like to see available appointment slots for Dr Ahmed Khan?"
+        },
+        {
+            "role": "user",
+            "content": "find me a doctor"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_13749134729169504876",
+                    "function": {
+                        "arguments": "{\"query\":\"general doctor\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3sqGCqkCWnDchrY1No5AfRBnei25wRQ5m6iWOeVbZEnGpqdXL+t75X0Z7uJvegS3nIrM95leC6Z8zCcMn0N5Lcn9F75Vnrgq9YLf2gPwtXjP5B2Qpj+5307KLjICKlu9rLEQMdlZEUUjcloFBt3R0D6g7LqHkBY027y4Vqwa+XvCt2I1+cqs4dXaIt11XDAFNzT64mFsUc528zB3CY="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_13749134729169504876",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.646552035812643}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.635893773278759}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here are the available doctors:\n\n1. **Dr Ahmed Khan** \u2013 Cardiology\n   * Consultation Fee: 2000\n2. **Dr Sara Ali** \u2013 Dermatology\n   * Consultation Fee: 1500\n\nPlease let me know which doctor you would like to see or if you are looking for a specific specialization."
+        }
+    ],
+    "session_1797667074721": [
+        {
+            "role": "user",
+            "content": "find me a doctor"
+        },
+        {
+            "role": "assistant",
+            "content": "What kind of doctor or medical specialization are you looking for?"
+        },
+        {
+            "role": "user",
+            "content": "heart"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_17355527637978712802",
+                    "function": {
+                        "arguments": "{\"query\":\"heart\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3vWmQD3QUPGrWqzYQtperWW53zQtMn3gjIZ6NefpdI7VUNC5IFzcyB/VXbrI8VpD/HgeseR5PlIDPb95kuQPlkLHl9bXuUkpgt3gUhjwPNhNdPsSFzr6qajnvFeRubADjGo9ap8CEAKFGwA/NW1Bh/SajgsHMyaJJ3lcRuPgUe0xILhZpmQ9TP9UCj4XcBPn0mU+9TwNCxUGceKl4I="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_17355527637978712802",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.6376300947421152}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.5807142870042707}]"
+        },
+        {
+            "role": "assistant",
+            "content": "I found the following heart specialist (cardiologist):\n\n* **Dr Ahmed Khan** \u2013 Cardiology\n  * Consultation Fee: 2000\n\nWould you like to see available appointment slots or clinic details for Dr Ahmed Khan?"
+        }
+    ],
+    "session_1797667224511": [
+        {
+            "role": "user",
+            "content": "I need a doctor for heart problems."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_5652605971789329630",
+                    "function": {
+                        "arguments": "{\"query\":\"heart problems cardiologist\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3tiWsO4Xfa/lTIAjHYVM3K7WLgtqebvE+hbQEZ6Fktz+yMH749jj1zGGvCF75RqBBZ4Tv1yf2af7GMNp6yvhZzq6w3F21dYI7ri+ucTWoPCy4GyLEV7dtAYtOoIA4ZTMmkwgJVanMg0vHEdTyZkMMqybskdCx5378Wj/djI9oh0ES+1mwHIhFhXQw6KnWppzwCONIH5wr0pJ2sdCt4="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_5652605971789329630",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.690896069561519}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.601318414024304}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here are the available cardiologists:\n\n* **Dr Ahmed Khan** (Cardiology) - Consultation Fee: 2000\n\nWould you like to see available appointment slots for Dr Ahmed Khan?"
+        },
+        {
+            "role": "user",
+            "content": "heart"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_2060329391713115044",
+                    "function": {
+                        "arguments": "{\"query\":\"heart\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3s91H1SrgGSqJqcnhpqoEUAEYUZHCDU7n0umKOoo1sfrT8jlBMgv6RloZwmGNM0bRk3Jk1M7C4yjKprrYKE8SF4j8yeqbSd501AYYLenXWRjrCRZRg8sO9SDQTRWzUnUDU3Ypl8BesDH93mOsap4abAm8RwHZOQACIyvMa6pMKYcjeb7nOPJJJBJQILi5YWfMk2lnub3k/htP7QNBo="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_2060329391713115044",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.6376300947421152}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.5807142870042707}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here is the cardiologist available:\n\n* **Dr Ahmed Khan** (Cardiology) - Consultation Fee: 2000\n\nWould you like to see available appointment slots for Dr Ahmed Khan?"
+        }
+    ],
+    "session_1797667316004": [
+        {
+            "role": "user",
+            "content": "find a doctor for me"
+        },
+        {
+            "role": "assistant",
+            "content": "I can help you find a doctor! What kind of doctor or medical specialist are you looking for, or what are your symptoms/medical needs?"
+        },
+        {
+            "role": "user",
+            "content": "heart"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_1455860450953073335",
+                    "function": {
+                        "arguments": "{\"query\":\"heart\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3u/qkhmUfsgGrcPYA4ldomrctYEKkO+kRvAaUqxc4t1yAAT6Djy0PE7IdJqMlmjnT+r0IpKAC3tI5VnSJOP+PC1fvNC8kwrFby4uUx6NyhBty5NlD0JTPXEQsnIpRUEPJuWD/8ONrgf5LqQGQwJPg2PApEUzpM+06ASCVmAM6pfrTKXEKl5+eN4htXhmzbR3iUUieJT1bjDORBT1hA="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_1455860450953073335",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.6376300947421152}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.5807142870042707}]"
+        },
+        {
+            "role": "assistant",
+            "content": "I found the following cardiologist:\n\n* **Dr. Ahmed Khan** (Cardiology)\n  * Consultation Fee: 2000\n\nWould you like to see available appointment slots or get clinic information for Dr. Ahmed Khan?"
+        },
+        {
+            "role": "user",
+            "content": "can I add new doctor in it"
+        },
+        {
+            "role": "assistant",
+            "content": "I cannot add new doctors to the system. I can only help you find existing doctors, view available appointment slots, book appointments, check clinic information, and manage your appointments. \n\nWould you like to book an appointment with Dr. Ahmed Khan?"
+        },
+        {
+            "role": "user",
+            "content": "ahmad"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_8980822529173327669",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3vE3PTqlVaUeqP7zj5D2bHlbCzK3JWvTeRx+tAbfLGg/rE38vn2oDJtfknShefrW6B2y8WxFm3ylMSwIvQzFvk7OHXDRdgGNxkS3u/64vynMYAf8ku41os3whovRimE3HTzSBU1e0ZaznoQY3iS7tsBXWuCJGJNOzVha4phEe06Q0Z1eH6FIUlNYBtXQquQ4Ger+x6SLmBjxGMKkLw="
+                        }
+                    }
+                },
+                {
+                    "id": "call_8980822529173324402",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_doctor_clinic"
+                    },
+                    "type": "function"
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_8980822529173327669",
+            "content": "[{\"id\": 2, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"11:00\", \"booked\": false}]"
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_8980822529173324402",
+            "content": "{\"success\": true, \"clinic\": {\"id\": 1, \"name\": \"City Care Clinic\", \"address\": \"University Road, Peshawar\", \"phone\": \"0910000000\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "Here are the details for Dr. Ahmed Khan:\n\n* **Clinic:** City Care Clinic\n  * **Address:** University Road, Peshawar\n  * **Phone:** 0910000000\n* **Available Slot:**\n  * 2026-12-20 at 11:00\n\nWould you like to book this appointment?"
+        }
+    ],
+    "session_1797667526384": [
+        {
+            "role": "user",
+            "content": "I need a doctor for heart problems."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_5860318688948869938",
+                    "function": {
+                        "arguments": "{\"query\":\"heart problems\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3vzihbNdnjosIS0uUBdX85ksz+o1Js3uZfqsNnN59l3r/NpyowunC4NFcqUJTHp9ZUvCgcu0ssqzhLkfbRAkqWLnvoy06+Jwupef2G0Qpll96sKR8e5suNMdh+qwAxIZHrvCK6k3z7amAR98fpZ2le6k/ukLDIayCNaq/htEgN2fVSSNnkNjEIl4fYG0ZPl94GQIqvaCpSgnvhmGFw="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_5860318688948869938",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.659399380975103}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.5828235898573583}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Dr Ahmed Khan\n\nSpecialization: Cardiology\n\nConsultation Fee: 2000\n\nWould you like to view available appointment slots for Dr Ahmed Khan?"
+        },
+        {
+            "role": "user",
+            "content": "heart"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_11817280462765979459",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3uLNAsIIVcMDcUsPDWutIgZc0XOkx3WNCMaZDiGBWjvLZX3aZChIN6tY5bOU15S8hhFedxi91QwP1BG6fdO704o9EfhrV51lRC68ERIS3GWpHKvXn39M/K8VYVuEHNtI2AL7ntFc12LmUxVa++wF3RcudT+aDhWYsCfuh2xgxEzos2eKtk3Smvv28z5GyZ2qSMhRvFNScojw7X+5G0="
+                        }
+                    }
+                },
+                {
+                    "id": "call_11817280462765981118",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_doctor_clinic"
+                    },
+                    "type": "function"
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_11817280462765979459",
+            "content": "[{\"id\": 2, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"11:00\", \"booked\": false}]"
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_11817280462765981118",
+            "content": "{\"success\": true, \"clinic\": {\"id\": 1, \"name\": \"City Care Clinic\", \"address\": \"University Road, Peshawar\", \"phone\": \"0910000000\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "Clinic Details\n\nClinic: City Care Clinic\nAddress: University Road, Peshawar\nPhone: 0910000000\n\nAvailable Appointment Slots\n\n1. December 20, 2026 at 11:00 AM\n\nAsk the patient whether they want to book the appointment."
+        }
+    ],
+    "session_1797667590514": [
+        {
+            "role": "user",
+            "content": "find"
+        },
+        {
+            "role": "assistant",
+            "content": "Hello! How can I help you today? I can help you find a doctor, check available appointment slots, book or cancel appointments, or provide clinic information. What are you looking for?"
+        },
+        {
+            "role": "user",
+            "content": "find a doctorr"
+        },
+        {
+            "role": "assistant",
+            "content": "What kind of doctor or medical specialist are you looking for?"
+        },
+        {
+            "role": "user",
+            "content": "ahmar"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_10825504581692807452",
+                    "function": {
+                        "arguments": "{\"query\":\"ahmar\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3tvwpXO1TIgALX5nIGBtnF+aA2orK7avd60htIwzTBxZkgzAf2PiilSAKU/KhHDdsPmK9cBlrqGczF9H7tEuCN/cSy10CphzmS/ICrSB9t7q3rrsyqUwKCaHHPJ+rYXBFTg7XjtF2cRRjuNOsa2GQl8hltlF5xeu3uON/Jcxhokkf/tx8peFayGz9r2n6tH8ObAyiQQBC3cQ+lLxSI="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_10825504581692807452",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.6404763500249914}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.6146202706487297}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here are the doctors matching your search:\n\nDr Ahmed Khan\nSpecialization: Cardiology\nConsultation Fee: 2000\n\nDr Sara Ali\nSpecialization: Dermatology\nConsultation Fee: 1500\n\nWould you like to check available appointment slots for either of these doctors?"
+        },
+        {
+            "role": "user",
+            "content": "Ahmad"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_13802000674162553909",
+                    "function": {
+                        "arguments": "{\"query\":\"Ahmed\"}",
+                        "name": "search_doctors"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3syT4mBgqBe+vWBeTpZmkgG7AaknzEUBmAYucdOtVny6CCUlzk3+cFpBaqFULsQCKcKUT5pe3TPUHjV6RCozmOLv7LHkVzI9U7zlvNigM1KDi5kDy0KukxUwIlO5Ax2rQ2pb/C/arN+YpM7F155BikOCig84voAgkNUHOF3RkR6R/VPGqt6HeWjVq16FllT540UVbg9QHow+dATSgg="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_13802000674162553909",
+            "content": "[{\"doctor\": {\"id\": 1, \"name\": \"Dr Ahmed Khan\", \"specialization\": \"Cardiology\", \"clinic_id\": 1, \"consultation_fee\": 2000, \"available\": true}, \"similarity\": 0.6643243802519768}, {\"doctor\": {\"id\": 2, \"name\": \"Dr Sara Ali\", \"specialization\": \"Dermatology\", \"clinic_id\": 1, \"consultation_fee\": 1500, \"available\": true}, \"similarity\": 0.6110652253285556}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here is the doctor matching your search:\n\nDr Ahmed Khan\nSpecialization: Cardiology\nConsultation Fee: 2000\n\nWould you like to see available appointment slots for Dr Ahmed Khan?"
+        },
+        {
+            "role": "user",
+            "content": "yes"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_13923171291775663947",
+                    "function": {
+                        "arguments": "{\"doctor_id\":1}",
+                        "name": "get_available_slots"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3vaJEQrOBlerB8CmSK0X9lHXe7ajkF4is1Z7Js1EEaa8+MINtQge/ezsMHgmnA2Z2lwxzvI4TI3txmCmzV/Kp4tt5NFcU7NHawpXANCbHYn1Giy/v4cePRveEtUG3OsSr2UK+0kmT1ADJoz1/qPF1FLH0Wfi4CFeDc+DaXOuGtgIpxXupDcq1iSRq2cZIvs2dNmKa5K5M5hJmqQSRM="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_13923171291775663947",
+            "content": "[{\"id\": 2, \"doctor_id\": 1, \"date\": \"2026-12-20\", \"time\": \"11:00\", \"booked\": false}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here is the available appointment slot for Dr Ahmed Khan:\n\nDate: 2026-12-20\nTime: 11:00\n\nWould you like to book this appointment?"
+        },
+        {
+            "role": "user",
+            "content": "yes"
+        },
+        {
+            "role": "assistant",
+            "content": "To book your appointment, please provide your full name and phone number."
+        },
+        {
+            "role": "user",
+            "content": "ali"
+        },
+        {
+            "role": "assistant",
+            "content": "Please also provide your phone number so I can complete the booking."
+        },
+        {
+            "role": "user",
+            "content": "01234"
+        },
+        {
+            "role": "assistant",
+            "content": "Please review your appointment details:\n\nDoctor: Dr Ahmed Khan\nSpecialization: Cardiology\nDate: 2026-12-20\nTime: 11:00\nPatient Name: ali\nPhone Number: 01234\n\nWould you like to confirm and book this appointment?"
+        },
+        {
+            "role": "user",
+            "content": "show my appeal"
+        },
+        {
+            "role": "assistant",
+            "content": "To check your appointments, please provide your phone number."
+        },
+        {
+            "role": "user",
+            "content": "01234"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_12763526423462512675",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"01234\"}",
+                        "name": "get_patient_appointments"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqQBCqEBAVjVB3tV4dFHKqk+qndgg30zyfnI0rHTYE/yuaXFwVMBEyjq+Qk6YNnQXq0MoAL05tZxzXaEM2fB/cyERkkpK7APz5UukBFpaXEQkxjCXvQ8GBOHrOqo/+nENuVFDk8IBIauL/smO0DIYCJsHipKO8rr4F4FaPTD2ixltJbdWDyGlhzDK1HL0F97RmQmg9CyOg76gLDot7vwpKSftwPVh+A="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_12763526423462512675",
+            "content": "[]"
+        },
+        {
+            "role": "assistant",
+            "content": "No confirmed appointments were found for the phone number 01234. Would you like to complete the booking for Dr Ahmed Khan instead?"
+        },
+        {
+            "role": "user",
+            "content": "yes"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_632067122278518258",
+                    "function": {
+                        "arguments": "{\"patient_name\":\"ali\",\"patient_phone\":\"01234\",\"slot_id\":2,\"doctor_id\":1}",
+                        "name": "book_appointment"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3tlP/2ygNa64gKSFH6Q+JV0auWUL2bQXL2RulFWtMz2xnZi/85HMspAtDJNY96EFhkOhGV4kSmA+5MUHRDOYCwaVpbrNkF2yaHvx+O5Hvmp3iIV2pwBZI9y3i1GG6iF0kKIXnjCbm8X7ujguHF/U7+mCc67sbvxUssfl7rpR/ui8SiPRzmSGzHDxEzr+hcGjE0d0Ruqj1TnxLvOCw=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_632067122278518258",
+            "content": "{\"success\": true, \"message\": \"Appointment booked successfully.\", \"appointment\": {\"id\": 5, \"doctor_id\": 1, \"slot_id\": 2, \"patient_name\": \"ali\", \"patient_phone\": \"01234\", \"date\": \"2026-12-20\", \"time\": \"11:00\", \"status\": \"confirmed\"}}"
+        },
+        {
+            "role": "assistant",
+            "content": "Your appointment has been successfully booked!\n\nDoctor: Dr Ahmed Khan\nDate: 2026-12-20\nTime: 11:00\nPatient Name: ali\nPhone Number: 01234"
+        },
+        {
+            "role": "user",
+            "content": "01234"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_17951835307481923552",
+                    "function": {
+                        "arguments": "{\"patient_phone\":\"01234\"}",
+                        "name": "get_patient_appointments"
+                    },
+                    "type": "function",
+                    "extra_content": {
+                        "google": {
+                            "thought_signature": "EqMBCqABAVjVB3uW9ZMC+ftloMPWTiacSfAEdp/WMUSFXG7w0RupG3W9dx07nzOL7WnhG8//Grwtc3bqKzjtptqvokk3sZ0BQ0gd1nqnsiKzkH6bNLuI3jwI6fPcDnQz+xZspP9QAO6v3OU+hh0gDv+ap6dAdl2y5qgUS8ANT+8oEcFe9uDh0AU1ZEXg3lNnzOrgZM3hiZ8GXg02xi1DOLjwJp8yfA=="
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_17951835307481923552",
+            "content": "[{\"id\": 5, \"doctor_id\": 1, \"slot_id\": 2, \"patient_name\": \"ali\", \"patient_phone\": \"01234\", \"date\": \"2026-12-20\", \"time\": \"11:00\", \"status\": \"confirmed\"}]"
+        },
+        {
+            "role": "assistant",
+            "content": "Here is your confirmed appointment:\n\nAppointment ID: 5\nDoctor: Dr Ahmed Khan\nDate: 2026-12-20\nTime: 11:00\nPatient Name: ali\nPhone Number: 01234\nStatus: Confirmed\n\nWould you like to cancel this appointment or need help with anything else?"
+        }
+    ]
+}
